@@ -1,6 +1,6 @@
 # Working on this repo
 
-This repo is a set of Agent Skills (`skills/<name>/SKILL.md`) (HackScout) for finding the project idea most likely to win a specific hackathon, plus installers and manifests for several coding agents.
+This repo is a set of Agent Skills (`plugins/hackscout/skills/<name>/SKILL.md`) (HackScout) for finding the project idea most likely to win a specific hackathon, plus installers and manifests for several coding agents.
 
 ## Rules for changes
 
@@ -10,7 +10,8 @@ This repo is a set of Agent Skills (`skills/<name>/SKILL.md`) (HackScout) for fi
 - Frontmatter `name` must equal the folder name; `description` says what the skill does and when to use it, max 1024 characters, no angle brackets.
 - Every skill folder has `agents/openai.yaml` (Codex display metadata).
 - When adding a skill, add it to the README table, `docs/fallback-AGENTS.md`, and the Gemini CLI loop in the README.
-- Bump `version` in `.claude-plugin/plugin.json` and add a `CHANGELOG.md` entry for any user-visible change.
+- Keep `plugins/hackscout/` directory-safe: only Markdown, text, JSON, YAML and images (no scripts, no AGENTS.md or CLAUDE.md). Tooling lives at the repo root.
+- Bump `version` in `plugins/hackscout/.claude-plugin/plugin.json` and add a `CHANGELOG.md` entry for any user-visible change.
 
 ## Checks
 

@@ -69,7 +69,7 @@ Plugin skills are namespaced, for example `/hackscout:hackathon-recon`.
 
 ```bash
 for s in hackscout hackathon-recon hackathon-ideation hackathon-judge-sim hackathon-refine hackathon-validate hackathon-retro; do
-  gemini skills install https://github.com/z-lovejeet/HackScout.git --path "skills/$s"
+  gemini skills install https://github.com/z-lovejeet/HackScout.git --path "plugins/hackscout/skills/$s"
 done
 ```
 
@@ -88,7 +88,7 @@ Run `scripts/install.sh --help` for all options. On Windows, use the `skills` CL
 
 ### Manual
 
-Copy each folder in `skills/` into your agent's skills folder. See [docs/agents.md](docs/agents.md) for every path.
+Copy each folder in `plugins/hackscout/skills/` into your agent's skills folder. See [docs/agents.md](docs/agents.md) for every path.
 
 ## Use
 
@@ -137,8 +137,10 @@ DeepSeek is a model family, not a coding agent. Use it through an agent that sup
 ## Repo layout
 
 ```text
-skills/                    # one folder per skill: SKILL.md + references/ + agents/openai.yaml
-.claude-plugin/            # Claude Code plugin + marketplace manifests
+plugins/hackscout/         # the plugin (what the Claude directory and plugin installs use)
+  .claude-plugin/          # plugin.json + icon
+  skills/                  # one folder per skill: SKILL.md + references/ + agents/openai.yaml
+.claude-plugin/            # marketplace manifest pointing at plugins/hackscout
 scripts/install.sh         # multi-agent installer
 scripts/validate.py        # checks skills and manifests (runs in CI)
 docs/agents.md             # per-agent paths and notes

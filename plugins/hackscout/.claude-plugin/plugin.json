@@ -1,7 +1,7 @@
 {
   "name": "hackscout",
   "displayName": "HackScout",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Find the project idea with the maximum chance of winning a specific hackathon, for any theme: recon, ideation, judge simulation, refinement, validation and retro skills.",
   "author": {
     "name": "z-lovejeet",
@@ -10,5 +10,15 @@
   "homepage": "https://github.com/z-lovejeet/HackScout",
   "repository": "https://github.com/z-lovejeet/HackScout",
   "license": "MIT",
-  "keywords": ["hackathon", "ideation", "judge-simulation", "research", "devpost", "skills"]
+  "keywords": [
+    "hackathon",
+    "ideation",
+    "judge-simulation",
+    "research",
+    "devpost",
+    "skills"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/z-lovejeet/HackScout#readme",
+  "supportUrl": "https://github.com/z-lovejeet/HackScout/issues"
 }

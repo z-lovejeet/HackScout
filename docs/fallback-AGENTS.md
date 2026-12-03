@@ -1,6 +1,6 @@
 # Fallback for agents without skill support
 
-If your agent reads `AGENTS.md` but not `SKILL.md` folders, copy the `skills/` folder from this repo into your hackathons folder as `.hackathon-skills/`, then paste the block below into the `AGENTS.md` at the root of that folder.
+If your agent reads `AGENTS.md` but not `SKILL.md` folders, copy the `plugins/hackscout/skills/` folder from this repo into your hackathons folder as `.hackathon-skills/`, then paste the block below into the `AGENTS.md` at the root of that folder.
 
 ```markdown
 ## HackScout: hackathon idea finding

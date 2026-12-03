@@ -2,7 +2,7 @@
 """Validate the skills and manifests in this repo. Standard library only.
 
 Checks:
-- every skills/<name>/SKILL.md has frontmatter with `name` equal to the folder
+- every plugins/hackscout/skills/<name>/SKILL.md has frontmatter with `name` equal to the folder
   and a `description` (1-1024 chars, no angle brackets)
 - skill names are lowercase letters, digits and hyphens, at most 64 chars
 - SKILL.md bodies stay under 500 lines
@@ -41,10 +41,11 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)#\s]+)\)")
 
-skills_dir = ROOT / "skills"
+PLUGIN = ROOT / "plugins" / "hackscout"
+skills_dir = PLUGIN / "skills"
 skill_dirs = sorted(p for p in skills_dir.iterdir() if p.is_dir())
 if not skill_dirs:
-    err("no skills found in skills/")
+    err("no skills found in plugins/hackscout/skills/")
 
 for d in skill_dirs:
     skill_md = d / "SKILL.md"
@@ -83,7 +84,7 @@ for ref in sorted(skills_dir.glob("*/references/*")):
         err(f"{ref.relative_to(ROOT)} differs from {seen[ref.name].relative_to(ROOT)}; keep shared references identical")
     seen.setdefault(ref.name, ref)
 
-plugin_path = ROOT / ".claude-plugin" / "plugin.json"
+plugin_path = PLUGIN / ".claude-plugin" / "plugin.json"
 market_path = ROOT / ".claude-plugin" / "marketplace.json"
 try:
     plugin = json.loads(plugin_path.read_text(encoding="utf-8"))
@@ -98,6 +99,30 @@ try:
         err("plugin name must not use the reserved word 'claude'")
 except (OSError, json.JSONDecodeError) as e:
     err(f"manifest problem: {e}")
+
+# Anthropic's directory accepts only Markdown, text, JSON, YAML and images from
+# unverified publishers, and no AGENTS.md / CLAUDE.md, inside the plugin folder.
+ALLOWED = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
+for f in PLUGIN.rglob("*"):
+    if not f.is_file():
+        continue
+    rel = f.relative_to(ROOT)
+    if f.name == "LICENSE":
+        continue
+    if f.suffix.lower() not in ALLOWED:
+        err(f"{rel}: file type not accepted by the Claude directory")
+    if f.name.lower() in {"agents.md", "claude.md", "claude.local.md"}:
+        err(f"{rel}: the Claude directory rejects this file name inside a plugin")
+    if f.suffix.lower() in {".md", ".txt", ".json", ".yaml", ".yml"} and f.read_text(encoding="utf-8").startswith("#!"):
+        err(f"{rel}: starts with #!")
+icon = PLUGIN / ".claude-plugin" / "icon.png"
+if not icon.exists():
+    err("plugins/hackscout/.claude-plugin/icon.png is missing")
+else:
+    data = icon.read_bytes()
+    w, h = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if w != h or not 512 <= w <= 2048 or len(data) > 2 * 1024 * 1024:
+        err(f"icon must be a square PNG 512-2048 px under 2 MB (got {w}x{h})")
 
 if errors:
     print("Validation failed:")

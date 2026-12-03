@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "hackscout",
-      "source": "./",
+      "source": "./plugins/hackscout",
       "description": "Six-wave pipeline: recon, ideation, judge simulation, refinement, validation and retro"
     }
   ]
