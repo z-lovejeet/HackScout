@@ -1,0 +1,6 @@
+interface:
+  display_name: "Hackathon Refine"
+  short_description: "Wave 4: improve ideas from judge feedback, re-score"
+  default_prompt: "Refine the ideas using the judge panel's feedback"
+policy:
+  allow_implicit_invocation: true

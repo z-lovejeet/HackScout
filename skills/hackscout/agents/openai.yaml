@@ -1,0 +1,6 @@
+interface:
+  display_name: "HackScout"
+  short_description: "Find the idea most likely to win a hackathon"
+  default_prompt: "Find a winning project idea for this hackathon: <link>"
+policy:
+  allow_implicit_invocation: true

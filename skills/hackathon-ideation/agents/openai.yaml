@@ -1,0 +1,6 @@
+interface:
+  display_name: "Hackathon Ideation"
+  short_description: "Wave 2: find the top winning ideas"
+  default_prompt: "Run hackathon ideation on the recon pack"
+policy:
+  allow_implicit_invocation: true

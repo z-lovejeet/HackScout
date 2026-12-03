@@ -1,0 +1,15 @@
+{
+  "name": "hackscout",
+  "description": "HackScout: skills for finding the idea most likely to win a hackathon",
+  "owner": {
+    "name": "z-lovejeet",
+    "url": "https://github.com/z-lovejeet"
+  },
+  "plugins": [
+    {
+      "name": "hackscout",
+      "source": "./",
+      "description": "Six-wave pipeline: recon, ideation, judge simulation, refinement, validation and retro"
+    }
+  ]
+}

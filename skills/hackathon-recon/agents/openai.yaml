@@ -1,0 +1,6 @@
+interface:
+  display_name: "Hackathon Recon"
+  short_description: "Wave 1: verified research on a hackathon"
+  default_prompt: "Run hackathon recon for <link>"
+policy:
+  allow_implicit_invocation: true

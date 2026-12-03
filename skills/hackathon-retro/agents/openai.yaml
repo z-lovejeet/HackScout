@@ -1,0 +1,6 @@
+interface:
+  display_name: "Hackathon Retro"
+  short_description: "Wave 6: learn from results, calibrate the judges"
+  default_prompt: "Run a hackathon retro: here are the results"
+policy:
+  allow_implicit_invocation: true

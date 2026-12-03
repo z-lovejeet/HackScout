@@ -1,0 +1,6 @@
+interface:
+  display_name: "Hackathon Validate"
+  short_description: "Wave 5: real tests, pick, demo script, build brief"
+  default_prompt: "Validate the top hackathon ideas and write the build brief"
+policy:
+  allow_implicit_invocation: true

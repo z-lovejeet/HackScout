@@ -1,0 +1,6 @@
+interface:
+  display_name: "Hackathon Judge Sim"
+  short_description: "Wave 3: simulate the judges, score and critique ideas"
+  default_prompt: "Simulate the judges and score the Wave 2 ideas"
+policy:
+  allow_implicit_invocation: true
